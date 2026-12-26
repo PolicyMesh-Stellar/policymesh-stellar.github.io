@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolicyMesh Docs — Soroban Smart Account Policy-as-Code &amp; MPP 402 Watchtower</title>
+  <meta name="description" content="Unified documentation for PolicyMesh: Soroban smart contracts, TypeScript SDK & MPP 402 Watchtower, and PolicyMesh Studio on Stellar." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="./assets/logo.svg" alt="PolicyMesh Logo" class="brand-logo" />
+        <div>
+          <div class="brand-title">PolicyMesh</div>
+          <div class="brand-sub">Stellar / Soroban Docs</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-group">Documentation</div>
+        <a href="#overview">Overview &amp; Architecture</a>
+        <a href="#deployments">Live Testnet Contracts</a>
+        <a href="#mechanics">Protocol Mechanics</a>
+        <a href="#contracts">Smart Contract Reference</a>
+        <a href="#sdk">SDK, CLI &amp; Watchtower API</a>
+        <a href="#studio">Studio &amp; User Guides</a>
+        <a href="#topology">Hosting Topology</a>
+        <a href="#contributing">Contributing &amp; Security</a>
+
+        <div class="nav-group">Repositories</div>
+        <a href="https://github.com/PolicyMesh-Stellar/policymesh-contracts" target="_blank" rel="noopener">policymesh-contracts ↗</a>
+        <a href="https://github.com/PolicyMesh-Stellar/policymesh-sdk" target="_blank" rel="noopener">policymesh-sdk ↗</a>
+        <a href="https://github.com/PolicyMesh-Stellar/policymesh-studio" target="_blank" rel="noopener">policymesh-studio ↗</a>
+        <a href="https://github.com/PolicyMesh-Stellar" target="_blank" rel="noopener">GitHub Organization ↗</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section id="overview" class="hero">
+        <div class="pill">Stellar Testnet · Soroban SDK v30.1.0 · @stellar/mpp Charge Mode</div>
+        <h1>PolicyMesh Documentation</h1>
+        <p class="lead">
+          Open-source <strong>Policy-as-Code</strong> smart contracts, pre-flight <code>HostError</code> simulator,
+          pay-per-alert <strong>MPP 402 Watchtower</strong>, and interactive web studio for
+          <strong>OpenZeppelin Soroban Smart Accounts</strong> on Stellar.
+        </p>
+
+        <div class="card-grid">
+          <a class="card" href="https://github.com/PolicyMesh-Stellar/policymesh-contracts" target="_blank" rel="noopener">
+            <h3>policymesh-contracts</h3>
+            <p>Rust / Soroban <code>wasm32v1-none</code> workspace: <code>policy-registry</code>, <code>duress-policy</code>, and <code>agent-spend-cap</code>.</p>
+          </a>
+          <a class="card" href="https://github.com/PolicyMesh-Stellar/policymesh-sdk" target="_blank" rel="noopener">
+            <h3>policymesh-sdk</h3>
+            <p>TypeScript ESM client, Soroban <code>HostError</code> simulator, <code>policymesh sim</code> CLI, and <code>0.05 XLM</code> MPP 402 Watchtower.</p>
+          </a>
+          <a class="card" href="https://github.com/PolicyMesh-Stellar/policymesh-studio" target="_blank" rel="noopener">
+            <h3>policymesh-studio</h3>
+            <p>Next.js 15 App Router dashboard with WebAuthn Passkey / Ed25519 Sandbox, Policy Composer, Attack Sandbox, and Receipt Drawer.</p>
+          </a>
+        </div>
+
+        <h2>Why PolicyMesh Exists</h2>
+        <p>
+          Standard smart account signers verify <em>who</em> signed a transaction, but cannot prevent two critical failure modes:
+        </p>
+        <ul>
+          <li><strong>Physical coercion or key compromise:</strong> A valid signature immediately drains funds unless an on-chain duress tripwire locks execution and enforces a guardian timelock.</li>
+          <li><strong>Unbounded AI agent spending:</strong> Autonomous agents paying APIs over HTTP 402 (MPP / x402) need on-chain rolling stroop budgets so a prompt bug cannot drain a wallet.</li>
+        </ul>
+      </section>
+
+      <section id="deployments">
+        <h2>Live Stellar Testnet Deployments</h2>
+        <p>All three contracts are compiled with <code>stellar contract build</code> (<code>wasm32v1-none</code>) and live on <strong>Stellar Testnet</strong>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>Testnet Contract ID</th>
+                <th>WASM Hash</th>
+                <th>Explorer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>policy-registry</code></td>
+                <td><code>CA46AUUJQV6XX3X5NPSGXB5W6ZXKAYCLGGQJWCQHXAIB6UMH4KKIRKRP</code></td>
+                <td><code>013c81a2...e9d495</code></td>
+                <td><a href="https://stellar.expert/explorer/testnet/contract/CA46AUUJQV6XX3X5NPSGXB5W6ZXKAYCLGGQJWCQHXAIB6UMH4KKIRKRP" target="_blank" rel="noopener">Stellar Expert ↗</a></td>
+              </tr>
+              <tr>
+                <td><code>duress-policy</code></td>
+                <td><code>CDERPYJNBZIAGJ6SIKMGHNR74OBNKUN4CUQTSS5UJN74LSFRPJWY4DAW</code></td>
+                <td><code>39a5ed2d...2df989</code></td>
+                <td><a href="https://stellar.expert/explorer/testnet/contract/CDERPYJNBZIAGJ6SIKMGHNR74OBNKUN4CUQTSS5UJN74LSFRPJWY4DAW" target="_blank" rel="noopener">Stellar Expert ↗</a></td>
+              </tr>
+              <tr>
+                <td><code>agent-spend-cap</code></td>
+                <td><code>CAP54CZFFZRZU62JGECQQY5EKEYFQLZV23L4QZU2ESM432ZOTLQ5XHYA</code></td>
+                <td><code>76635040...3f61fa</code></td>
+                <td><a href="https://stellar.expert/explorer/testnet/contract/CAP54CZFFZRZU62JGECQQY5EKEYFQLZV23L4QZU2ESM432ZOTLQ5XHYA" target="_blank" rel="noopener">Stellar Expert ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Registry Admin: <code>GAD5W725BILZIZPLT4UYYF5RV75HXPY3AZTCEDQR6NYNOP3VLGGXNZFQ</code> ·
+          Init TX: <a href="https://stellar.expert/explorer/testnet/tx/db71c04223fc00fae41d6679920a8705d19980e01314d5f7321aa1ce38adbeac" target="_blank" rel="noopener">db71c042...</a>
+        </p>
+      </section>
+
+      <section id="mechanics">
+        <h2>Protocol Mechanics</h2>
+
+        <h3>1. DuressPolicy State Machine &amp; Timelock Math</h3>
+        <ol>
+          <li><strong>Unlocked (<code>locked = false</code>):</strong> <code>enforce(smart_account)</code> returns <code>Ok(())</code>.</li>
+          <li><strong>Locked (<code>locked = true</code>):</strong> Triggered via <code>trigger_duress(smart_account)</code>. Every subsequent <code>enforce</code> call returns <code>Err(DuressError::AccountLocked)</code> (<code>Error(Contract, #2)</code>).</li>
+          <li><strong>Recovery Pending:</strong> Only the configured <code>guardian</code> can call <code>request_recovery(smart_account)</code>, stamping <code>unlock_requested_at = env.ledger().sequence()</code>.</li>
+          <li><strong>Recovered:</strong> Once <code>current_ledger &gt;= unlock_requested_at + recovery_delay_ledgers</code>, the guardian calls <code>complete_recovery(smart_account)</code> to unlock.</li>
+        </ol>
+        <pre><code># Worked example (Stellar ~5s ledger close time)
+recovery_delay_ledgers = 1728  -&gt;  1728 * 5s = 8,640s (2.4 hours)
+request_recovery at ledger 1,000,000
+  - ledger 1,001,727 -&gt; Err(DuressError::RecoveryDelayNotElapsed) [#6]
+  - ledger 1,001,728 -&gt; Ok(()) [account unlocked]</code></pre>
+
+        <h3>2. AgentSpendCap Rolling Window (Stroop Math)</h3>
+        <p>All limits use exact <code>i128</code> stroop arithmetic (<code>1 XLM = 10,000,000 stroops</code>) with checked overflow protection.</p>
+        <pre><code># Worked example: 20 XLM cap per 120-ledger window (~10 min)
+max_per_window = 200_000_000 stroops, window_ledgers = 120, window_start = 500
+  - ledger 510: enforce_spend(50_000_000)  -&gt; ALLOWED (spent = 50M / 200M)
+  - ledger 520: enforce_spend(250_000_000) -&gt; REJECTED (CapError::SpendLimitExceeded [#4])
+  - ledger 620: window expired (620 &gt;= 500 + 120) -&gt; resets to spent = 0</code></pre>
+
+        <h3>3. MPP 402 Watchtower Economics</h3>
+        <p>
+          <code>POST /api/watchtower/dispatch</code> is gated by <code>@stellar/mpp</code> Charge Mode at <strong>0.05 XLM</strong>
+          (<code>500,000 stroops</code>) settled via Stellar's Native Asset SAC on Testnet. No subscriptions or external facilitators are needed.
+        </p>
+      </section>
+
+      <section id="contracts">
+        <h2>Smart Contract Reference</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>Function</th>
+                <th>Auth</th>
+                <th>Event</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>policy-registry</code></td><td><code>initialize(admin)</code></td><td><code>admin</code></td><td><code>("policy", "init")</code></td></tr>
+              <tr><td><code>policy-registry</code></td><td><code>register_policy(name, wasm_hash, version)</code></td><td><code>admin</code></td><td><code>("policy", "registered")</code></td></tr>
+              <tr><td><code>policy-registry</code></td><td><code>set_active(name, active)</code></td><td><code>admin</code></td><td><code>("policy", "status")</code></td></tr>
+              <tr><td><code>policy-registry</code></td><td><code>get_policy(name)</code></td><td>Read-only</td><td>—</td></tr>
+              <tr><td><code>duress-policy</code></td><td><code>install(smart_account, guardian, delay)</code></td><td><code>smart_account</code></td><td><code>("duress", "installed")</code></td></tr>
+              <tr><td><code>duress-policy</code></td><td><code>trigger_duress(smart_account)</code></td><td>Tripwire</td><td><code>("duress", "locked")</code></td></tr>
+              <tr><td><code>duress-policy</code></td><td><code>enforce(smart_account)</code></td><td>Policy check</td><td>—</td></tr>
+              <tr><td><code>duress-policy</code></td><td><code>request_recovery(smart_account)</code></td><td><code>guardian</code></td><td><code>("duress", "req_rec")</code></td></tr>
+              <tr><td><code>duress-policy</code></td><td><code>complete_recovery(smart_account)</code></td><td><code>guardian</code></td><td><code>("duress", "recovered")</code></td></tr>
+              <tr><td><code>agent-spend-cap</code></td><td><code>install(smart_account, max_per_window, window_ledgers)</code></td><td><code>smart_account</code></td><td><code>("spend_cap", "installed")</code></td></tr>
+              <tr><td><code>agent-spend-cap</code></td><td><code>enforce_spend(smart_account, amount)</code></td><td><code>smart_account</code></td><td><code>("spend_cap", "enforced")</code></td></tr>
+              <tr><td><code>agent-spend-cap</code></td><td><code>get_usage(smart_account)</code></td><td>Read-only</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sdk">
+        <h2>SDK, CLI &amp; Watchtower API</h2>
+        <h3>Pre-Flight Simulation (TypeScript)</h3>
+        <pre><code>import { PolicySimulator } from "@policymesh/sdk";
+
+const simulator = new PolicySimulator({
+  rpcUrl: "https://soroban-testnet.stellar.org",
+});
+
+const result = await simulator.simulateDuressEnforce(
+  "CDERPYJNBZIAGJ6SIKMGHNR74OBNKUN4CUQTSS5UJN74LSFRPJWY4DAW",
+  "G...",
+);
+// { allowed: false, errorCode: "DuressError::AccountLocked", rawError: "..." }</code></pre>
+
+        <h3>CLI Dry-Run</h3>
+        <pre><code>node dist/cli/index.js sim \
+  --policy duress \
+  --contract CDERPYJNBZIAGJ6SIKMGHNR74OBNKUN4CUQTSS5UJN74LSFRPJWY4DAW \
+  --account G...</code></pre>
+
+        <h3>Watchtower HTTP Endpoints</h3>
+        <ul>
+          <li><code>GET /api/health</code> — returns <code>{ status: "ok", network: "stellar:testnet", priceXlm: "0.05" }</code>.</li>
+          <li><code>POST /api/watchtower/dispatch</code> — returns <code>402 Payment Required</code> with <code>WWW-Authenticate</code> MPP challenge when unpaid, or <code>200 OK</code> + <code>Payment-Receipt</code> header + settlement <code>txHash</code> once paid.</li>
+        </ul>
+      </section>
+
+      <section id="studio">
+        <h2>PolicyMesh Studio &amp; User Guides</h2>
+        <ul>
+          <li><strong>Wallet Owners:</strong> Connect with WebAuthn Passkey or one-click Ed25519 Testnet Sandbox, fund via Friendbot, configure guardian &amp; delay in Policy Composer, and verify coercion rejection in Attack Sandbox.</li>
+          <li><strong>Guardians:</strong> Monitor duress lock events and execute <code>request_recovery</code> + timelocked <code>complete_recovery</code> once safety is confirmed.</li>
+          <li><strong>AI Agent Operators:</strong> Configure rolling stroop budgets in <code>AgentSpendCap</code> and wire <code>WatchtowerClient</code> for automatic HTTP 402 payment settlement.</li>
+        </ul>
+      </section>
+
+      <section id="topology">
+        <h2>Hosting Topology</h2>
+        <pre><code>Browser (User / Evaluator)
+  ├──► PolicyMesh Studio (Vercel — Next.js 15 App Router)
+  │      ├──► Direct Soroban RPC calls ──► https://soroban-testnet.stellar.org
+  │      └──► POST /api/watchtower/dispatch ──► MPP 402 Watchtower (Render — Node.js 22)
+  │                                                └──► Verifies &amp; settles 0.05 XLM SAC transfer
+  └──► Stellar Expert Explorer (https://stellar.expert/explorer/testnet/tx/&lt;hash&gt;)</code></pre>
+      </section>
+
+      <section id="contributing">
+        <h2>Contributing &amp; Security</h2>
+        <p>
+          All repositories are MIT-licensed and follow Conventional Commits with strict CI checks.
+          Browse open issues filtered by <code>area:*</code> labels across all three repositories.
+        </p>
+        <div class="warning">
+          <strong>Unaudited Software Disclaimer:</strong> PolicyMesh contracts, SDK, Watchtower, and Studio are
+          <strong>unaudited</strong> open-source software for <strong>Stellar Testnet</strong> development. Do not
+          deploy to Mainnet or secure real funds without an independent security audit. Report vulnerabilities privately
+          to <code>ademolabuild@gmail.com</code>.
+        </div>
+      </section>
+
+      <footer>
+        <span>PolicyMesh-Stellar · MIT License</span>
+        <a href="https://github.com/PolicyMesh-Stellar" target="_blank" rel="noopener">github.com/PolicyMesh-Stellar</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
