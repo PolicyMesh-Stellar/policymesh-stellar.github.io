@@ -197,6 +197,7 @@ const result = await simulator.simulateDuressEnforce(
   --account G...</code></pre>
 
         <h3>Watchtower HTTP Endpoints</h3>
+        <p>Live Testnet Watchtower: <a href="https://policymesh-watchtower.onrender.com/api/health" target="_blank" rel="noopener"><code>https://policymesh-watchtower.onrender.com</code> ↗</a></p>
         <ul>
           <li><code>GET /api/health</code> — returns <code>{ status: "ok", network: "stellar:testnet", priceXlm: "0.05" }</code>.</li>
           <li><code>POST /api/watchtower/dispatch</code> — returns <code>402 Payment Required</code> with <code>WWW-Authenticate</code> MPP challenge when unpaid, or <code>200 OK</code> + <code>Payment-Receipt</code> header + settlement <code>txHash</code> once paid.</li>
